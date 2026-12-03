@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sistema de Gestión de Gastos (SGG): acceso y panel de gastos">
+<title>SGG - Acceso</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth">
+
+<button id="theme" type="button" aria-label="Cambiar entre modo día y noche">🌙</button>
+
+<!-- ========== VISTA PÚBLICA: LOGIN / REGISTRO ========== -->
+<main class="login-card" id="vista-auth">
+
+    <div class="logo" aria-hidden="true">SGG</div>
+
+    <section id="sec-login">
+        <h1>Inicio de sesión</h1>
+        <p class="subtitulo">Accede a tu cuenta</p>
+
+        <form id="form-login" novalidate>
+            <label class="solo-lectura" for="u">Usuario o email</label>
+            <input id="u" placeholder="Usuario o email" autocomplete="username">
+
+            <label class="solo-lectura" for="p">Contraseña</label>
+            <div class="campo-pass">
+                <input id="p" type="password" placeholder="Contraseña" autocomplete="current-password">
+                <button type="button" class="ver-pass" data-target="p" aria-label="Mostrar contraseña" aria-pressed="false">👁️</button>
+            </div>
+
+            <button class="enter" type="submit">Ingresar</button>
+        </form>
+        <p id="m" class="mensaje" role="alert"></p>
+        <p class="cambiar">¿No tenés cuenta? <button type="button" class="link" id="ir-registro">Crear cuenta</button></p>
+    </section>
+
+    <section id="sec-registro" hidden>
+        <h1>Crear cuenta</h1>
+        <p class="subtitulo">Registrate para usar el SGG</p>
+
+        <form id="form-registro" novalidate>
+            <label class="solo-lectura" for="ru">Usuario</label>
+            <input id="ru" placeholder="Usuario (mín. 3 caracteres)" autocomplete="username">
+
+            <label class="solo-lectura" for="re">Email</label>
+            <input id="re" type="email" placeholder="Email" autocomplete="email">
+
+            <label class="solo-lectura" for="rp">Contraseña</label>
+            <div class="campo-pass">
+                <input id="rp" type="password" placeholder="Contraseña (mín. 4 caracteres)" autocomplete="new-password">
+                <button type="button" class="ver-pass" data-target="rp" aria-label="Mostrar contraseña" aria-pressed="false">👁️</button>
+            </div>
+
+            <label class="solo-lectura" for="rp2">Repetir contraseña</label>
+            <div class="campo-pass">
+                <input id="rp2" type="password" placeholder="Repetir contraseña" autocomplete="new-password">
+                <button type="button" class="ver-pass" data-target="rp2" aria-label="Mostrar contraseña" aria-pressed="false">👁️</button>
+            </div>
+
+            <button class="enter" type="submit">Registrarme</button>
+        </form>
+        <p id="rm" class="mensaje" role="alert"></p>
+        <p class="cambiar">¿Ya tenés cuenta? <button type="button" class="link" id="ir-login">Iniciar sesión</button></p>
+    </section>
+
+    <p class="chicana">Sistema 100% libre de gallinas 🐔 ¡Dale Boca! 💙💛</p>
+
+</main>
+
+<!-- ========== VISTA PRIVADA: PANEL DE GASTOS (solo con sesión activa) ========== -->
+<div id="vista-panel" hidden>
+  <header class="barra">
+    <p class="titulo-app">Sistema de Gestión de Gastos</p>
+    <div class="barra-acciones">
+      <span id="usuario-activo" class="usuario"></span>
+      <button type="button" id="btn-tema" class="btn btn-secundario" aria-pressed="false">Modo noche</button>
+      <button type="button" id="btn-salir" class="btn btn-secundario">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <h1 class="solo-lectura">Panel de gastos</h1>
+
+    <section class="tarjeta resumen" aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen">Total gastado</h2>
+      <p id="total-gastado" class="total" aria-live="polite">$ 0,00</p>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Cargar gasto</h2>
+      <form id="form-gasto" novalidate>
+        <input type="hidden" id="gasto-id">
+        <div class="campo">
+          <label for="monto">Monto</label>
+          <input type="number" id="monto" name="monto" min="0.01" step="0.01" inputmode="decimal" required aria-describedby="err-monto">
+          <p class="error" id="err-monto" role="alert"></p>
+        </div>
+        <div class="campo">
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha" required aria-describedby="err-fecha">
+          <p class="error" id="err-fecha" role="alert"></p>
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" name="categoria" required aria-describedby="err-categoria">
+            <option value="">Seleccionar...</option>
+            <option value="__otro__">Otro (agregar nueva)...</option>
+          </select>
+          <p class="error" id="err-categoria" role="alert"></p>
+        </div>
+        <div class="campo" id="campo-categoria-nueva" hidden>
+          <label for="categoria-nueva">Nueva categoría</label>
+          <input type="text" id="categoria-nueva" name="categoria-nueva" maxlength="40" placeholder="Ej: Salud" aria-describedby="err-categoria-nueva">
+          <p class="error" id="err-categoria-nueva" role="alert"></p>
+        </div>
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <input type="text" id="descripcion" name="descripcion" maxlength="120" required aria-describedby="err-descripcion">
+          <p class="error" id="err-descripcion" role="alert"></p>
+        </div>
+        <div class="fila-botones">
+          <button type="submit" id="btn-guardar" class="btn btn-primario">Guardar gasto</button>
+          <button type="button" id="btn-cancelar" class="btn btn-secundario" hidden>Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-historial">
+      <h2 id="titulo-historial">Historial de gastos</h2>
+      <p id="mensaje-vacio" class="vacio" hidden>Todavía no cargaste gastos. Igual seguro gastás menos que River en el Nacional B 😏</p>
+      <div class="tabla-scroll">
+        <table id="tabla-gastos">
+          <caption class="solo-lectura">Listado de gastos activos del usuario</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Categoría</th>
+              <th scope="col">Descripción</th>
+              <th scope="col" class="num">Monto</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">Boca es de mi vida, River de la B 💙💛</footer>
+
+  <dialog id="modal-eliminar" aria-labelledby="modal-titulo">
+    <h2 id="modal-titulo">Confirmar eliminación</h2>
+    <p id="modal-texto">¿Seguro que querés eliminar este gasto?</p>
+    <div class="fila-botones">
+      <button type="button" id="modal-confirmar" class="btn btn-peligro">Sí, eliminar</button>
+      <button type="button" id="modal-cancelar" class="btn btn-secundario">Cancelar</button>
+    </div>
+  </dialog>
+</div>
+
+<!-- SQLite en el navegador (sql.js) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+<script src="js/gastos.js"></script>
+<script src="js/db.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

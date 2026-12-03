@@ -1,0 +1,201 @@
+/* ===== SGG - Estilos unificados (Autenticación + Gestión de Gastos) =====
+   Versión bostera: azul y oro. 💙💛
+   Modo Día/Noche: body.dark + localStorage.theme ('true'/'false') */
+:root {
+  --azul: #103f91;          /* azul Boca */
+  --azul-oscuro: #0a2a66;
+  --oro: #fdb913;           /* oro Boca */
+  --fondo: #e8eefb;
+  --tarjeta: #ffffff;
+  --texto: #0a1b44;
+  --texto-suave: #46557d;
+  --borde: #c3cfe8;
+  --campo: #f4f7ff;
+  --acento: #fdb913;
+  --btn-bg: #103f91;
+  --btn-txt: #fdb913;
+  --peligro: #b3261e;
+  --error: #b3261e;
+  --ok: #1b6e35;
+  --foco: #103f91;
+}
+body.dark {
+  --azul: #123a96;
+  --azul-oscuro: #061a47;
+  --fondo: #050d24;
+  --tarjeta: #0c1b45;
+  --texto: #f4f7ff;
+  --texto-suave: #b6c3e6;
+  --borde: #25397a;
+  --campo: #112259;
+  --btn-bg: #fdb913;
+  --btn-txt: #0a1b44;
+  --peligro: #ff8a80;
+  --error: #ff8a80;
+  --ok: #7be08f;
+  --foco: #fdb913;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+  transition: background .3s, color .3s;
+}
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.solo-lectura {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ===== Login / Registro (index.html) ===== */
+/* Fondo con la franja dorada cruzando la camiseta */
+body.auth {
+  min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
+  background: linear-gradient(180deg, var(--azul) 0 36%, var(--oro) 36% 64%, var(--azul) 64% 100%);
+}
+.login-card {
+  width: 100%; max-width: 420px;
+  background: var(--tarjeta);
+  padding: 50px 40px 40px;
+  border-radius: 20px;
+  position: relative; overflow: hidden;
+  border: 3px solid var(--azul-oscuro);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  animation: subir 0.6s ease;
+}
+@keyframes subir { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+/* Banda azul-oro-azul arriba de la tarjeta */
+.login-card::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 16px;
+  background: linear-gradient(180deg, var(--azul) 0 33%, var(--oro) 33% 66%, var(--azul) 66% 100%);
+}
+.logo {
+  width: 80px; height: 80px; margin: 0 auto 20px;
+  display: flex; justify-content: center; align-items: center;
+  border-radius: 50%; background: var(--azul); color: var(--oro);
+  border: 4px solid var(--oro); box-shadow: 0 0 0 3px var(--azul);
+  font-size: 28px; font-weight: 800; letter-spacing: 1px;
+}
+.login-card h1 { text-align: center; color: var(--texto); font-size: 30px; margin: 0 0 10px; }
+.subtitulo { text-align: center; color: var(--texto-suave); font-size: 18px; margin: 0 0 30px; }
+.login-card input {
+  width: 100%; height: 50px; margin-bottom: 18px; padding: 0 18px;
+  border-radius: 12px; border: 2px solid var(--borde);
+  background: var(--campo); color: var(--texto); font-size: 15px;
+}
+.login-card input:focus { outline: none; border-color: var(--oro); box-shadow: 0 0 0 3px rgba(253,185,19,.45); }
+.enter {
+  width: 100%; height: 52px; border: none; border-radius: 12px;
+  background: var(--btn-bg); color: var(--btn-txt);
+  font-size: 17px; font-weight: 800; letter-spacing: .5px; cursor: pointer; transition: .3s;
+}
+.enter:hover { background: var(--oro); color: var(--azul-oscuro); transform: scale(1.03); }
+body.dark .enter:hover { background: #ffd04d; }
+.mensaje { text-align: center; color: var(--error); min-height: 1.4em; margin: 14px 0 0; font-weight: 600; }
+.mensaje.ok { color: var(--ok); }
+.cambiar { text-align: center; color: var(--texto-suave); margin: 10px 0 0; }
+.link {
+  background: none; border: none; padding: 0; font: inherit; font-weight: 700;
+  color: var(--texto); text-decoration: underline; text-decoration-color: var(--oro);
+  text-decoration-thickness: 3px; text-underline-offset: 3px; cursor: pointer;
+}
+#theme {
+  position: fixed; top: 25px; right: 25px; width: 45px; height: 45px;
+  border-radius: 50%; border: 3px solid var(--oro); background: var(--azul); color: var(--oro);
+  font-size: 20px; cursor: pointer; z-index: 1000;
+  display: flex; justify-content: center; align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.35); transition: 0.3s;
+}
+#theme:hover { transform: rotate(20deg) scale(1.1); background: var(--oro); color: var(--azul); border-color: var(--azul); }
+#theme:focus-visible { outline-color: #fff; }
+
+/* ===== Botón "ver contraseña" ===== */
+.campo-pass { position: relative; margin-bottom: 18px; }
+.login-card .campo-pass input { margin-bottom: 0; padding-right: 54px; }
+.ver-pass {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 10px; background: transparent;
+  font-size: 19px; line-height: 1; cursor: pointer; transition: background .2s;
+}
+.ver-pass:hover { background: rgba(253,185,19,.35); }
+.ver-pass[aria-pressed="true"] { background: var(--azul); }
+.ver-pass:focus-visible { outline: 3px solid var(--oro); outline-offset: 0; }
+
+/* ===== Panel de gastos ===== */
+.barra {
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;
+  padding: 1rem 1.5rem; background: var(--azul); color: #fff;
+  border-bottom: 8px solid var(--oro);
+  box-shadow: 0 4px 0 var(--azul-oscuro);
+}
+.titulo-app { font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--oro); letter-spacing: .3px; }
+.titulo-app::before { content: "★★★"; font-size: .7em; letter-spacing: 3px; margin-right: .6rem; vertical-align: .1em; }
+body:not(.auth) #theme { display: none; }
+.barra-acciones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.usuario { color: #dbe5ff; font-size: .95rem; }
+.barra .btn-secundario { color: #fff; border-color: rgba(255,255,255,.55); }
+.barra .btn-secundario:hover { background: var(--oro); border-color: var(--oro); color: var(--azul-oscuro); }
+.barra :focus-visible { outline-color: var(--oro); }
+.contenedor { max-width: 900px; margin: 0 auto; padding: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.tarjeta {
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 1.25rem;
+  border-left: 8px solid var(--azul);
+  box-shadow: 0 4px 14px rgba(10,27,68,.12);
+}
+body.dark .tarjeta { border-left-color: var(--oro); }
+.tarjeta h2 { margin-top: 0; font-size: 1.1rem; }
+.resumen { background: var(--azul); border-color: var(--azul-oscuro); border-left-color: var(--oro); color: #fff; }
+.resumen h2 { color: #fff; }
+.total { font-size: 2.2rem; font-weight: 800; margin: 0; border-bottom: 4px solid var(--oro); display: inline-block; }
+.resumen .total { color: var(--oro); }
+.campo { margin-bottom: 1rem; }
+.tarjeta label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.tarjeta input, .tarjeta select {
+  width: 100%; padding: .6rem .7rem; font-size: 1rem;
+  background: var(--campo); color: var(--texto);
+  border: 1px solid var(--borde); border-radius: 8px;
+}
+.tarjeta input:focus, .tarjeta select:focus { outline: none; border-color: var(--oro); box-shadow: 0 0 0 3px rgba(253,185,19,.5); }
+.tarjeta input[aria-invalid="true"], .tarjeta select[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
+.error { color: var(--error); font-size: .9rem; margin: .25rem 0 0; min-height: 1.1em; }
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer;
+  padding: .6rem 1rem; border-radius: 8px; border: 1px solid var(--borde);
+  transition: background .2s, color .2s, transform .2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primario { background: var(--btn-bg); color: var(--btn-txt); border-color: var(--btn-bg); }
+.btn-primario:hover { background: var(--oro); border-color: var(--oro); color: var(--azul-oscuro); }
+body.dark .btn-primario:hover { background: #ffd04d; border-color: #ffd04d; }
+.btn-secundario { background: transparent; color: var(--texto); }
+.btn-peligro { background: var(--peligro); color: #fff; border-color: var(--peligro); }
+body.dark .btn-peligro { color: #111; }
+.btn-sm { padding: .3rem .6rem; font-size: .9rem; }
+.fila-botones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tabla-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .6rem; border-bottom: 1px solid var(--borde); }
+thead th { background: var(--azul); color: #fff; border-bottom: 4px solid var(--oro); }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: rgba(16,63,145,.08); }
+body.dark tbody tr:hover { background: rgba(253,185,19,.1); }
+.acciones { display: flex; gap: .4rem; flex-wrap: wrap; }
+.vacio { color: var(--texto-suave); }
+dialog {
+  background: var(--tarjeta); color: var(--texto);
+  border: 1px solid var(--borde); border-top: 8px solid var(--oro);
+  border-radius: 12px; padding: 1.5rem; max-width: 420px;
+}
+dialog::backdrop { background: rgba(5,13,36,.75); }
+
+/* ===== Pie y chicana ===== */
+.chicana { text-align: center; margin: 22px 0 0; font-size: .9rem; font-weight: 700; color: var(--texto-suave); }
+.pie {
+  margin-top: 1rem; padding: 1rem; text-align: center; font-weight: 700;
+  background: var(--azul); color: var(--oro); border-top: 8px solid var(--oro);
+}
